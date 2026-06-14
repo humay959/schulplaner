@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schulplaner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>📚 Mein Schulplaner</h1>
+    <button id="theme-toggle" onclick="toggleTheme()" title="Dark/Light Mode">☀️</button>
+  </header>
+
+  <main>
+
+    <section id="kalender">
+      <div class="kalender-header">
+        <h2>📅 Wochenansicht</h2>
+        <div class="woche-navigation">
+          <button onclick="wocheWechseln(-1)">◀ Vorherige</button>
+          <span id="woche-label"></span>
+          <button onclick="wocheWechseln(1)">Nächste ▶</button>
+        </div>
+      </div>
+      <div id="woche-grid"></div>
+    </section>
+
+    <section id="formular">
+      <h2>➕ Neue Aufgabe hinzufügen</h2>
+      <div class="formular-grid">
+        <input type="text" id="eingabeTitel" placeholder="Titel, z.B. Mathe Seite 42">
+        <select id="eingabeFach">
+          <option value="Mathematik">Mathematik</option>
+          <option value="Deutsch">Deutsch</option>
+          <option value="Englisch">Englisch</option>
+          <option value="Chemie">Chemie</option>
+          <option value="Physik">Physik</option>
+          <option value="Informatik">Informatik</option>
+          <option value="Spanisch">Spanisch</option>
+          <option value="Geschichte">Geschichte</option>
+          <option value="Politik">Politik</option>
+          <option value="Philosophie">Philosophie</option>
+          <option value="Erdkunde">Erdkunde</option>
+        </select>
+        <select id="eingabeQuadrant">
+          <option value="q1">🔥 Sofort erledigen</option>
+          <option value="q2">📅 Einplanen</option>
+          <option value="q3">⚡ Schnell abhaken</option>
+          <option value="q4">🌱 Irgendwann</option>
+        </select>
+        <input type="date" id="eingabeDatum">
+        <button onclick="aufgabeHinzufuegen()">Hinzufügen</button>
+      </div>
+    </section>
+
+    <section id="formular-pruefung">
+      <h2>📝 Klassenarbeit / Test eintragen</h2>
+      <div class="formular-grid">
+        <input type="text" id="pruefungTitel" placeholder="z.B. Mathe Klassenarbeit">
+        <select id="pruefungFach">
+          <option value="Mathematik">Mathematik</option>
+          <option value="Deutsch">Deutsch</option>
+          <option value="Englisch">Englisch</option>
+          <option value="Chemie">Chemie</option>
+          <option value="Physik">Physik</option>
+          <option value="Informatik">Informatik</option>
+          <option value="Spanisch">Spanisch</option>
+          <option value="Geschichte">Geschichte</option>
+          <option value="Politik">Politik</option>
+          <option value="Philosophie">Philosophie</option>
+          <option value="Erdkunde">Erdkunde</option>
+        </select>
+        <select id="pruefungTyp">
+          <option value="Klassenarbeit">📄 Klassenarbeit</option>
+          <option value="Test">📋 Test</option>
+          <option value="Referat">🎤 Referat</option>
+          <option value="Präsentation">💻 Präsentation</option>
+        </select>
+        <input type="date" id="pruefungDatum">
+        <button onclick="pruefungHinzufuegen()">Eintragen</button>
+      </div>
+    </section>
+
+    <section id="matrix">
+      <h2>📋 Meine Aufgaben</h2>
+      <div id="quadranten">
+        <div id="q1"></div>
+        <div id="q2"></div>
+        <div id="q3"></div>
+        <div id="q4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

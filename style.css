@@ -1,0 +1,411 @@
+/* ===== DARK MODE (Standard) ===== */
+:root, [data-theme="dark"] {
+  --bg:            #0f1117;
+  --bg-section:    #1a1d27;
+  --bg-card:       #22263a;
+  --border:        #2e3248;
+  --text:          #e8eaf0;
+  --text-muted:    #7b82a0;
+  --accent:        #4f9cf9;
+  --accent-hover:  #3a86e8;
+  --header-bg:     #13161f;
+  --shadow:        rgba(0,0,0,0.4);
+  --input-bg:      #1e2133;
+  --btn-bg:        #4f9cf9;
+  --btn-hover:     #3a86e8;
+  --btn-pruefung:  #e05c5c;
+  --btn-pruefung-hover: #c94444;
+  --q1-bg:         #4a2020;
+  --q2-bg:         #1e3050;
+  --q3-bg:         #3e3810;
+  --q4-bg:         #1e3a20;
+  --postit-q1:     #c04848;
+  --postit-q2:     #2e5eba;
+  --postit-q3:     #a07c10;
+  --postit-q4:     #2e8a48;
+  --heute-bg:      rgba(79,156,249,0.12);
+  --heute-border:  #4f9cf9;
+  --pruefung-tag:  #e05c5c;
+}
+
+/* ===== LIGHT MODE ===== */
+[data-theme="light"] {
+  --bg:            #f0f2f5;
+  --bg-section:    #ffffff;
+  --bg-card:       #f9f9f9;
+  --border:        #e0e0e0;
+  --text:          #1a1d27;
+  --text-muted:    #888;
+  --accent:        #01696f;
+  --accent-hover:  #015a5f;
+  --header-bg:     #01696f;
+  --shadow:        rgba(0,0,0,0.08);
+  --input-bg:      #fafafa;
+  --btn-bg:        #01696f;
+  --btn-hover:     #015a5f;
+  --btn-pruefung:  #e05c5c;
+  --btn-pruefung-hover: #c94444;
+  --q1-bg:         #fde8e8;
+  --q2-bg:         #ddeeff;
+  --q3-bg:         #fefde8;
+  --q4-bg:         #f0f0f0;
+  --postit-q1:     #f9c4c4;
+  --postit-q2:     #c4dcf9;
+  --postit-q3:     #f9f0c4;
+  --postit-q4:     #d4f9c4;
+  --heute-bg:      rgba(1,105,111,0.1);
+  --heute-border:  #01696f;
+  --pruefung-tag:  #e05c5c;
+}
+
+/* ===== GRUNDEINSTELLUNGEN ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* ===== HEADER ===== */
+header {
+  background-color: var(--header-bg);
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 12px var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header h1 { font-size: 20px; font-weight: 700; color: var(--text); }
+
+#theme-toggle {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--text);
+  transition: background 0.2s;
+}
+#theme-toggle:hover { background: var(--border); }
+
+/* ===== MAIN ===== */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ===== SECTIONS ===== */
+section {
+  background: var(--bg-section);
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: 0 2px 12px var(--shadow);
+  border: 1px solid var(--border);
+}
+
+section h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+/* ===== KALENDER HEADER ===== */
+.kalender-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.kalender-header h2 { margin-bottom: 0; }
+
+.woche-navigation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.woche-navigation button {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.woche-navigation button:hover { background: var(--border); }
+
+#woche-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+  min-width: 160px;
+  text-align: center;
+}
+
+/* ===== WOCHE GRID ===== */
+#woche-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.tag-karte {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+  min-height: 90px;
+}
+
+.tag-karte.heute {
+  background: var(--heute-bg);
+  border-color: var(--heute-border);
+}
+
+.tag-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.tag-datum {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.tag-karte.heute .tag-datum { color: var(--accent); }
+
+.tag-aufgabe {
+  font-size: 10px;
+  background: var(--accent);
+  color: white;
+  border-radius: 4px;
+  padding: 2px 5px;
+  margin: 2px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tag-pruefung {
+  font-size: 10px;
+  background: var(--pruefung-tag);
+  color: white;
+  border-radius: 4px;
+  padding: 2px 5px;
+  margin: 2px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+
+/* ===== FORMULAR ===== */
+.formular-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.formular-grid input,
+.formular-grid select {
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  background: var(--input-bg);
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+.formular-grid input:focus,
+.formular-grid select:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--bg-section);
+}
+
+.formular-grid input::placeholder { color: var(--text-muted); }
+.formular-grid select option { background: var(--bg-card); color: var(--text); }
+
+.formular-grid button {
+  background-color: var(--btn-bg);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s, transform 0.1s;
+}
+.formular-grid button:hover { background-color: var(--btn-hover); }
+.formular-grid button:active { transform: scale(0.97); }
+
+#formular-pruefung .formular-grid button { background-color: var(--btn-pruefung); }
+#formular-pruefung .formular-grid button:hover { background-color: var(--btn-pruefung-hover); }
+
+/* ===== MATRIX ===== */
+#quadranten {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+#q1, #q2, #q3, #q4 {
+  padding: 20px;
+  min-height: 280px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-content: start;
+}
+
+#q1 { background-color: var(--q1-bg); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+#q2 { background-color: var(--q2-bg); border-bottom: 1px solid var(--border); }
+#q3 { background-color: var(--q3-bg); border-right: 1px solid var(--border); }
+#q4 { background-color: var(--q4-bg); }
+
+.quadrant-titel {
+  grid-column: 1 / -1;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+/* ===== POST-ITS ===== */
+.postit {
+  border-radius: 4px 4px 16px 4px;
+  padding: 12px 14px;
+  min-height: 90px;
+  box-shadow: 2px 4px 10px var(--shadow);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.postit strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: white;
+}
+
+.postit .postit-fach { font-size: 11px; color: rgba(255,255,255,0.7); margin-bottom: 6px; }
+.postit .postit-datum { font-size: 10px; color: rgba(255,255,255,0.6); }
+
+[data-theme="light"] .postit strong { color: #222; }
+[data-theme="light"] .postit .postit-fach { color: #666; }
+[data-theme="light"] .postit .postit-datum { color: #999; }
+
+#q1 .postit { background-color: var(--postit-q1); transform: rotate(-1deg); }
+#q2 .postit { background-color: var(--postit-q2); transform: rotate(1deg); }
+#q3 .postit { background-color: var(--postit-q3); transform: rotate(-1deg); }
+#q4 .postit { background-color: var(--postit-q4); transform: rotate(1deg); }
+
+/* === Löschen-Button auf Aufgaben-Karten === */
+.postit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.postit-loeschen {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(0,0,0,0.3);
+  font-size: 0.85rem;
+  line-height: 1;
+  padding: 0 0 0 0.25rem;
+  flex-shrink: 0;
+  transition: color 0.15s;
+}
+
+.postit-loeschen:hover {
+  color: #c0392b;
+}
+
+[data-theme="dark"] .postit-loeschen {
+  color: rgba(255,255,255,0.3);
+}
+
+[data-theme="dark"] .postit-loeschen:hover {
+  color: #e74c3c;
+}
+
+/* === Prüfungsliste === */
+.pruefung-eintrag {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg, #fff);
+  border: 1px solid var(--border, #e0e0e0);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.pruefung-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.pruefung-typ-badge {
+  background: var(--accent, #5c6bc0);
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 99px;
+}
+
+.pruefung-fach {
+  color: var(--muted, #888);
+  font-size: 0.85rem;
+}
+
+.pruefung-datum {
+  color: var(--muted, #888);
+  font-size: 0.8rem;
+}
+
+.keine-pruefungen {
+  color: var(--muted, #888);
+  font-style: italic;
+  text-align: center;
+  padding: 1rem 0;
+}
